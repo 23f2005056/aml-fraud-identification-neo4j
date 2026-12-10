@@ -1,0 +1,258 @@
+
+===== AML SENTINEL MODEL TRAINING =====
+Input: /home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/ml_features.parquet
+
+===== ORIGINAL TRAINING SPLIT =====
+Transactions: 2,616,751
+Positive examples: 2,705
+Negative examples: 2,614,046
+Original negative-to-positive ratio: 966.38:1
+
+Preparing deterministic 50:1 training sample...
+
+===== TRAINING SAMPLE =====
+Total rows: 137,955
+Positive examples: 2,705
+Negative examples: 135,250
+Negative-to-positive ratio: 50.00:1
+Sample file size: 3.16 MB
+
+Loading training sample into memory...
+
+===== MODEL A: TABULAR ONLY =====
+
+============================================================
+TRAINING MODEL: TABULAR
+============================================================
+
+Fitting feature preprocessor...
+Training matrix shape: (137955, 46)
+Training positives: 2705
+Training positive rate: 1.9608%
+
+Training XGBoost...
+Model saved: /home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/models/aml_tabular_xgb.json
+Preprocessor saved: /home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/models/aml_tabular_preprocessor.joblib
+
+Scoring validation and test: tabular
+  Processed 10 batches...
+  Processed 20 batches...
+  Processed 30 batches...
+  Processed 40 batches...
+  Processed 50 batches...
+  Processed 60 batches...
+  Processed 70 batches...
+  Processed 80 batches...
+
+===== VALIDATION RESULTS =====
+{
+  "transactions": 482773,
+  "positive_examples": 539,
+  "positive_rate_pct": 0.11164667452405169,
+  "pr_auc_average_precision": 0.06357114115529754,
+  "roc_auc": 0.9242302771078665,
+  "threshold": 0.5072611570358276,
+  "precision": 0.10582444626743231,
+  "recall": 0.23933209647495363,
+  "f1": 0.14675767918088736,
+  "alerts_generated": 1219,
+  "true_positives": 129,
+  "false_positives": 1090,
+  "top_k": {
+    "top_0.1_percent": {
+      "k": 483,
+      "true_positives_found": 65,
+      "precision_at_k": 0.13457556935817805,
+      "recall_at_k": 0.12059369202226346,
+      "lift_at_k": 120.53701548377678
+    },
+    "top_0.5_percent": {
+      "k": 2414,
+      "true_positives_found": 187,
+      "precision_at_k": 0.07746478873239436,
+      "recall_at_k": 0.3469387755102041,
+      "lift_at_k": 69.38387467663121
+    },
+    "top_1.0_percent": {
+      "k": 4828,
+      "true_positives_found": 236,
+      "precision_at_k": 0.04888152444076222,
+      "recall_at_k": 0.437847866419295,
+      "lift_at_k": 43.78233803124322
+    }
+  }
+}
+
+===== TEST RESULTS =====
+{
+  "transactions": 862792,
+  "positive_examples": 956,
+  "positive_rate_pct": 0.11080306725143488,
+  "pr_auc_average_precision": 0.07779152505340611,
+  "roc_auc": 0.922561669257969,
+  "threshold": 0.5072611570358276,
+  "precision": 0.14222873900293256,
+  "recall": 0.20292887029288703,
+  "f1": 0.16724137931034483,
+  "alerts_generated": 1364,
+  "true_positives": 194,
+  "false_positives": 1170,
+  "top_k": {
+    "top_0.1_percent": {
+      "k": 863,
+      "true_positives_found": 126,
+      "precision_at_k": 0.14600231749710313,
+      "recall_at_k": 0.13179916317991633,
+      "lift_at_k": 131.76739698531443
+    },
+    "top_0.5_percent": {
+      "k": 4314,
+      "true_positives_found": 333,
+      "precision_at_k": 0.07719054242002782,
+      "recall_at_k": 0.348326359832636,
+      "lift_at_k": 69.66462602056552
+    },
+    "top_1.0_percent": {
+      "k": 8628,
+      "true_positives_found": 419,
+      "precision_at_k": 0.0485628187297172,
+      "recall_at_k": 0.4382845188284519,
+      "lift_at_k": 43.82804549942485
+    }
+  }
+}
+
+Training and evaluation elapsed: 25.1 seconds
+
+===== MODEL B: TABULAR + GRAPH =====
+
+============================================================
+TRAINING MODEL: HYBRID
+============================================================
+
+Fitting feature preprocessor...
+Training matrix shape: (137955, 62)
+Training positives: 2705
+Training positive rate: 1.9608%
+
+Training XGBoost...
+Model saved: /home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/models/aml_hybrid_xgb.json
+Preprocessor saved: /home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/models/aml_hybrid_preprocessor.joblib
+
+Scoring validation and test: hybrid
+  Processed 10 batches...
+  Processed 20 batches...
+  Processed 30 batches...
+  Processed 40 batches...
+  Processed 50 batches...
+  Processed 60 batches...
+  Processed 70 batches...
+  Processed 80 batches...
+
+===== VALIDATION RESULTS =====
+{
+  "transactions": 482773,
+  "positive_examples": 539,
+  "positive_rate_pct": 0.11164667452405169,
+  "pr_auc_average_precision": 0.5136425437285035,
+  "roc_auc": 0.9856957025989962,
+  "threshold": 0.806424081325531,
+  "precision": 0.6336633663366337,
+  "recall": 0.4749536178107607,
+  "f1": 0.542948038176034,
+  "alerts_generated": 404,
+  "true_positives": 256,
+  "false_positives": 148,
+  "top_k": {
+    "top_0.1_percent": {
+      "k": 483,
+      "true_positives_found": 268,
+      "precision_at_k": 0.5548654244306418,
+      "recall_at_k": 0.4972170686456401,
+      "lift_at_k": 496.9833869177258
+    },
+    "top_0.5_percent": {
+      "k": 2414,
+      "true_positives_found": 376,
+      "precision_at_k": 0.15575807787903895,
+      "recall_at_k": 0.6975881261595547,
+      "lift_at_k": 139.5098228792157
+    },
+    "top_1.0_percent": {
+      "k": 4828,
+      "true_positives_found": 419,
+      "precision_at_k": 0.0867854183927092,
+      "recall_at_k": 0.7773654916512059,
+      "lift_at_k": 77.73220184360555
+    }
+  }
+}
+
+===== TEST RESULTS =====
+{
+  "transactions": 862792,
+  "positive_examples": 956,
+  "positive_rate_pct": 0.11080306725143488,
+  "pr_auc_average_precision": 0.3943395130458297,
+  "roc_auc": 0.9828688513989041,
+  "threshold": 0.806424081325531,
+  "precision": 0.6697247706422018,
+  "recall": 0.3054393305439331,
+  "f1": 0.41954022988505746,
+  "alerts_generated": 436,
+  "true_positives": 292,
+  "false_positives": 144,
+  "top_k": {
+    "top_0.1_percent": {
+      "k": 863,
+      "true_positives_found": 378,
+      "precision_at_k": 0.4380069524913094,
+      "recall_at_k": 0.39539748953974896,
+      "lift_at_k": 395.30219095594333
+    },
+    "top_0.5_percent": {
+      "k": 4314,
+      "true_positives_found": 603,
+      "precision_at_k": 0.13977746870653684,
+      "recall_at_k": 0.6307531380753139,
+      "lift_at_k": 126.14945792913215
+    },
+    "top_1.0_percent": {
+      "k": 8628,
+      "true_positives_found": 700,
+      "precision_at_k": 0.08113120074177098,
+      "recall_at_k": 0.7322175732217573,
+      "lift_at_k": 73.2210783999938
+    }
+  }
+}
+
+Training and evaluation elapsed: 26.7 seconds
+
+============================================================
+FINAL MODEL COMPARISON
+============================================================
+
+TABULAR
+PR-AUC: 0.077792
+ROC-AUC: 0.922562
+Precision: 0.142229
+Recall: 0.202929
+F1: 0.167241
+top_0.1_percent | Precision: 0.146002 | Recall: 0.131799 | Lift: 131.77
+top_0.5_percent | Precision: 0.077191 | Recall: 0.348326 | Lift: 69.66
+top_1.0_percent | Precision: 0.048563 | Recall: 0.438285 | Lift: 43.83
+
+HYBRID
+PR-AUC: 0.394340
+ROC-AUC: 0.982869
+Precision: 0.669725
+Recall: 0.305439
+F1: 0.419540
+top_0.1_percent | Precision: 0.438007 | Recall: 0.395397 | Lift: 395.30
+top_0.5_percent | Precision: 0.139777 | Recall: 0.630753 | Lift: 126.15
+top_1.0_percent | Precision: 0.081131 | Recall: 0.732218 | Lift: 73.22
+
+Comparison report: /home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/model_comparison.json
+
+MODEL TRAINING AND EVALUATION COMPLETED.

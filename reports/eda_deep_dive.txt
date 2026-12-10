@@ -1,0 +1,60 @@
+
+===== 1. MISSING VALUES ACROSS ALL COLUMNS =====
+ missing_timestamp  missing_from_bank  missing_sender  missing_to_bank  missing_receiver  missing_amount_received  missing_receiving_currency  missing_amount_paid  missing_payment_currency  missing_payment_format  missing_label
+                 0                  0               0                0                 0                        0                           0                    0                         0                       0              0
+
+===== 2. LAUNDERING RATE BY PAYMENT FORMAT =====
+payment_format  transactions  positives  positive_rate  share_of_all_positives
+           ACH        600797     4483.0        0.74618                   86.59
+        Cheque       1864331      324.0        0.01738                    6.26
+   Credit Card       1323324      206.0        0.01557                    3.98
+          Cash        490891      108.0        0.02200                    2.09
+       Bitcoin        146091       56.0        0.03833                    1.08
+  Reinvestment        481056        0.0        0.00000                    0.00
+          Wire        171855        0.0        0.00000                    0.00
+
+===== 3. SELF-TRANSFER ANALYSIS =====
+   transfer_type  transactions  positives  positive_rate
+Between accounts       4487133     5166.0        0.11513
+   Self-transfer        591212       11.0        0.00186
+
+===== 4. AMOUNT DISTRIBUTION BY PAYMENT CURRENCY =====
+         currency  transactions  positives  positive_rate  median_amount   p95_amount   p99_amount  maximum_amount
+        US Dollar       1895172     1912.0         0.1009       904.1300 1.859172e+05 3.120250e+06    1.662061e+10
+             Euro       1168297     1372.0         0.1174       747.3100 1.523708e+05 2.503541e+06    1.346399e+10
+      Swiss Franc        234860      193.0         0.0822       785.2500 1.692765e+05 3.388457e+06    3.576836e+09
+             Yuan        213752      184.0         0.0861      6065.8200 1.227966e+06 2.097888e+07    5.243593e+09
+           Shekel        192184       95.0         0.0494      3115.0400 5.697944e+05 8.805178e+06    9.494646e+09
+            Rupee        190202      167.0         0.0878     65475.1200 1.865254e+07 2.786699e+08    9.659333e+11
+         UK Pound        180738      132.0         0.0730       691.9100 1.414380e+05 2.703100e+06    1.397665e+09
+              Yen        155209      155.0         0.0999     95949.8600 2.306895e+07 3.513037e+08    1.046302e+12
+            Ruble        155178      133.0         0.0857     70070.4600 1.795202e+07 3.164289e+08    6.260355e+11
+          Bitcoin        146066       56.0         0.0383         0.0699 1.633130e+01 2.218214e+02    1.358901e+05
+  Canadian Dollar        140042      128.0         0.0914      1142.9600 2.256942e+05 3.922071e+06    2.150069e+10
+Australian Dollar        136769      127.0         0.0929      1301.5500 2.621447e+05 3.470944e+06    2.474350e+09
+     Mexican Peso        110159       92.0         0.0835     18922.5500 3.655199e+06 5.278497e+07    3.089313e+10
+      Saudi Riyal         89014      374.0         0.4202      3488.8200 7.648530e+05 9.364267e+06    3.725980e+09
+      Brazil Real         70703       57.0         0.0806      5331.7300 1.292120e+06 2.380071e+07    1.499632e+11
+
+===== 5. DAILY TRANSACTION DISTRIBUTION =====
+transaction_date  transactions  positives  positive_rate
+      2022-09-01       1114921      322.0        0.02888
+      2022-09-02        754449      408.0        0.05408
+      2022-09-03        207382      391.0        0.18854
+      2022-09-04        207430      407.0        0.19621
+      2022-09-05        482650      471.0        0.09759
+      2022-09-06        482089      531.0        0.11015
+      2022-09-07        482751      497.0        0.10295
+      2022-09-08        482773      539.0        0.11165
+      2022-09-09        654467      514.0        0.07854
+      2022-09-10        208325      442.0        0.21217
+      2022-09-11           396      232.0       58.58586
+      2022-09-12           281      170.0       60.49822
+      2022-09-13           184      106.0       57.60870
+      2022-09-14           121       70.0       57.85124
+      2022-09-15            46       28.0       60.86957
+      2022-09-16            46       26.0       56.52174
+      2022-09-17            23       15.0       65.21739
+      2022-09-18            11        8.0       72.72727
+
+EDA DEEP DIVE COMPLETED

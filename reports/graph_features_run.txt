@@ -1,0 +1,35 @@
+
+===== STEP 1: EXTRACT HISTORICAL GRAPH =====
+Historical transactions: 39,638
+Accounts with historical activity: 32,126
+
+===== STEP 2: EXTRACT SCORING TRANSACTIONS =====
+Scoring transactions extracted: 19,808
+
+===== STEP 3: VALIDATE AND JOIN LABELS =====
+
+===== STEP 4: FEATURE SUMMARY =====
+       sender_in_degree  ...  rapid_pass_through_flag
+count         19808.000  ...                19808.000
+mean              0.159  ...                    0.021
+std               0.627  ...                    0.144
+min               0.000  ...                    0.000
+25%               0.000  ...                    0.000
+50%               0.000  ...                    0.000
+75%               0.000  ...                    0.000
+max               9.000  ...                    1.000
+
+[8 rows x 9 columns]
+
+===== KEY FEATURE COUNTS =====
+New counterparties: 19343
+Rapid pass-through candidates: 419
+Self-transfers: 460
+Positive labels (evaluation only): 27
+
+===== OUTPUT FILES =====
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/scoring_graph_features.parquet
+File size: 0.70 MB
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/graph_feature_summary.json
+
+GRAPH FEATURE ENGINEERING COMPLETED.

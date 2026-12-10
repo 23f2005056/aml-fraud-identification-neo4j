@@ -1,0 +1,55 @@
+===== SPLIT VERIFICATION =====
+data_split  transactions  positives  positive_rate_pct
+      test        862792      956.0            0.11080
+     train       2616751     2705.0            0.10337
+validation        482773      539.0            0.11165
+
+===== GRAPH FEATURE STATISTICS =====
+sender_outgoing_count_24h                   min=       0 median=    4.00 p95=  10895.00 max=     26368
+sender_incoming_count_24h                   min=       0 median=    2.00 p95=      9.00 max=       539
+sender_outgoing_count_60m                   min=       0 median=    1.00 p95=    414.00 max=      1224
+sender_incoming_count_60m                   min=       0 median=    0.00 p95=      2.00 max=        58
+sender_incoming_external_count_60m          min=       0 median=    0.00 p95=      2.00 max=        58
+sender_unique_receivers_prior               min=     0.0 median=    3.00 p95=   8846.00 max=   14230.0
+sender_unique_senders_prior                 min=     0.0 median=    2.00 p95=    328.00 max=     545.0
+receiver_incoming_count_24h                 min=       0 median=    2.00 p95=      7.00 max=       538
+receiver_outgoing_count_24h                 min=       0 median=    0.00 p95=      9.00 max=     26359
+receiver_incoming_count_60m                 min=       0 median=    1.00 p95=      3.00 max=        84
+receiver_outgoing_count_60m                 min=       0 median=    0.00 p95=      0.00 max=      1222
+receiver_incoming_external_count_60m        min=       0 median=    0.00 p95=      3.00 max=        84
+receiver_unique_senders_prior               min=     0.0 median=    2.00 p95=      4.00 max=     545.0
+receiver_unique_receivers_prior             min=     0.0 median=    1.00 p95=      5.00 max=   14230.0
+
+===== NEGATIVE GRAPH FEATURE CHECK =====
+sender_outgoing_count_24h                  : 0 negative values
+sender_incoming_count_24h                  : 0 negative values
+sender_outgoing_count_60m                  : 0 negative values
+sender_incoming_count_60m                  : 0 negative values
+sender_incoming_external_count_60m         : 0 negative values
+sender_unique_receivers_prior              : 0 negative values
+sender_unique_senders_prior                : 0 negative values
+receiver_incoming_count_24h                : 0 negative values
+receiver_outgoing_count_24h                : 0 negative values
+receiver_incoming_count_60m                : 0 negative values
+receiver_outgoing_count_60m                : 0 negative values
+receiver_incoming_external_count_60m       : 0 negative values
+receiver_unique_senders_prior              : 0 negative values
+receiver_unique_receivers_prior            : 0 negative values
+
+===== BINARY FLAG CHECK =====
+
+new_counterparty_flag
+ new_counterparty_flag  transactions
+                     0       3622880
+                     1        339436
+
+sender_recent_inflow_flag
+ sender_recent_inflow_flag  transactions
+                         0       3685334
+                         1        276982
+
+===== AMOUNT RATIO CHECK =====
+ total_rows  null_ratios  different_currency_rows
+    3962316        62207                    62207
+
+===== FEATURE AUDIT COMPLETED =====

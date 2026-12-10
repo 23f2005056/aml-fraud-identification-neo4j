@@ -1,0 +1,32 @@
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.env
+.kaggle/
+data/raw/**
+data/processed/**
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+artifacts/**
+!artifacts/.gitkeep
+reports/*.csv
+reports/*.parquet
+.DS_Store
+data/raw/
+data/processed/
+data/processed/
+
+# Local credentials
+password.txt
+
+# Temporary backups
+*.bak
+*.before_*
+*.pre_*
+*.additivity.bak
+
+# Python temporary files
+__pycache__/

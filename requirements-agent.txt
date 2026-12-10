@@ -1,0 +1,5 @@
+-r requirements-core.txt
+pydantic>=2.9
+langgraph>=0.2
+langchain-core>=0.3
+langchain-openai>=0.2

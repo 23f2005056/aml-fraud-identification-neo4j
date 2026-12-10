@@ -1,0 +1,5 @@
+duckdb>=1.1
+pandas>=2.2
+pyarrow>=17
+python-dotenv>=1.0
+pyyaml>=6.0

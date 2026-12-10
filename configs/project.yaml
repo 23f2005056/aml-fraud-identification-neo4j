@@ -1,0 +1,25 @@
+project:
+  name: aml-sentinel
+  version: 0.1.0
+  mode: synthetic_research_prototype
+
+data:
+  raw_file: data/raw/HI-Small_Trans.csv
+  profile_file: reports/data_profile.json
+  processed_file: data/processed/transactions.parquet
+  # Start with a contiguous chronological slice; determine exact bounds after profiling.
+  max_rows_for_first_import: 100000
+
+graph:
+  account_label: Account
+  transaction_label: Transaction
+  batch_size: 2000
+
+model:
+  random_state: 42
+  target_column: label_laundering
+  excluded_columns:
+    - tx_id
+    - sender_key
+    - receiver_key
+    - label_laundering

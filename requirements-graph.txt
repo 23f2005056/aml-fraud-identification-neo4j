@@ -1,0 +1,2 @@
+-r requirements-core.txt
+neo4j>=5.25

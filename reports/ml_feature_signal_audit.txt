@@ -1,0 +1,10 @@
+===== FEATURE DISTRIBUTIONS BY LABEL =====
+ is_laundering  transactions  mean_sender_out_24h  p90_sender_out_24h  p95_sender_out_24h  p99_sender_out_24h  p90_unique_receivers  p99_unique_receivers  p95_recent_inflows
+             0       3958116           992.518403                29.0            10880.00            20768.00                  21.0               14230.0                 2.0
+             1          4200          1344.976905              1690.2            13630.35            21250.02                1394.0               14230.0                 2.0
+
+===== BINARY FLAG POSITIVE RATES =====
+ total_transactions  new_counterparty_transactions  positive_rate_new_counterparty_pct  positive_rate_existing_counterparty_pct  recent_inflow_transactions  positive_rate_recent_inflow_pct  positive_rate_no_recent_inflow_pct
+            3962316                       339436.0                            0.986047                                 0.023545                    276982.0                         0.106144                            0.105988
+
+SIGNAL AUDIT COMPLETED.

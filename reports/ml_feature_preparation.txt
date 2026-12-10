@@ -1,0 +1,35 @@
+===== AML SENTINEL: FEATURE ENGINEERING =====
+Input: /home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/ml_transactions.parquet
+Output: /home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/ml_features.parquet
+
+[1/7] Reading transaction dataset...
+[2/7] Creating account activity events...
+Account events created: 10,154,474
+[3/7] Finding first-seen account relationships...
+[4/7] Calculating 24-hour and 60-minute activity...
+[5/7] Building historical account snapshots...
+[6/7] Combining transaction and graph features...
+[7/7] Validating generated features...
+
+===== FEATURE DATASET SUMMARY =====
+ total_transactions  unique_ids  positive_labels first_timestamp      last_timestamp
+            3962316     3962316           4200.0      2022-09-02 2022-09-10 23:59:00
+
+===== CHRONOLOGICAL SPLITS =====
+data_split  transactions  positives  positive_rate_percentage
+     train       2616751     2705.0                   0.10337
+validation        482773      539.0                   0.11165
+      test        862792      956.0                   0.11080
+
+===== VALIDATION =====
+Unique transaction IDs: True
+Warm-up rows excluded: True
+Null graph feature values: 0
+Chronological splits: {'test', 'train', 'validation'}
+
+===== OUTPUT FILES =====
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/ml_features.parquet
+Feature file size: 236.82 MB
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/ml_feature_summary.json
+
+FEATURE ENGINEERING COMPLETED SUCCESSFULLY.

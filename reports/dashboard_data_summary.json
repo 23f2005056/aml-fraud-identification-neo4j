@@ -1,0 +1,33 @@
+{
+  "dashboard_dataset": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/dashboard_alerts.parquet",
+  "transactions": 19808,
+  "unique_transaction_ids": 19808,
+  "positive_synthetic_labels": 27,
+  "negative_synthetic_labels": 19781,
+  "data_split": "train",
+  "graph_data_role": "scoring",
+  "graph_period": "2022-09-07 16:00 to 17:00",
+  "matching": {
+    "graph_scoring_rows": 19808,
+    "matched_feature_rows": 19808,
+    "missing_rows": 0
+  },
+  "model": "aml_hybrid_xgb.json",
+  "preprocessor": "aml_hybrid_preprocessor.joblib",
+  "model_feature_count": 28,
+  "input_matrix_format": "scipy CSR sparse",
+  "reference_threshold": 0.806424081325531,
+  "risk_level_definition": {
+    "high": "score >= 0.806424081325531",
+    "medium": "score >= 0.403212 and score < 0.806424081325531",
+    "low": "score < 0.403212"
+  },
+  "warnings": [
+    "Graph-backed transactions belong to the training period.",
+    "Positive training examples were retained in model training.",
+    "Some negative training transactions may also have been sampled.",
+    "These scores are for dashboard workflow demonstration, not independent performance evaluation.",
+    "Synthetic ground-truth labels are for evaluation only.",
+    "Model scores are not calibrated real-world probabilities."
+  ]
+}

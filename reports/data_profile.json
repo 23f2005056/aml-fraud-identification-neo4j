@@ -1,0 +1,84 @@
+{
+  "source_file": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/raw/HI-Small_Trans.csv",
+  "file_size_bytes": 475664283,
+  "profiled_at_utc": "2026-12-09T13:11:16.717953+00:00",
+  "raw_header": [
+    "Timestamp",
+    "From Bank",
+    "Account",
+    "To Bank",
+    "Account",
+    "Amount Received",
+    "Receiving Currency",
+    "Amount Paid",
+    "Payment Currency",
+    "Payment Format",
+    "Is Laundering"
+  ],
+  "duplicate_raw_column_names": [
+    "Account"
+  ],
+  "duckdb_columns": [
+    {
+      "name": "Timestamp",
+      "type": "TIMESTAMP"
+    },
+    {
+      "name": "From Bank",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Account",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "To Bank",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Account_1",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Amount Received",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Receiving Currency",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Amount Paid",
+      "type": "DOUBLE"
+    },
+    {
+      "name": "Payment Currency",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Payment Format",
+      "type": "VARCHAR"
+    },
+    {
+      "name": "Is Laundering",
+      "type": "BIGINT"
+    }
+  ],
+  "row_count": 5078345,
+  "label_column": "Is Laundering",
+  "label_distribution": [
+    {
+      "label": "0",
+      "count": 5073168
+    },
+    {
+      "label": "1",
+      "count": 5177
+    }
+  ],
+  "notes": [
+    "The raw source file was not modified.",
+    "DuckDB may disambiguate duplicate column names; consult raw_header for original positions.",
+    "No transaction IDs or model features were created by this profiling script."
+  ]
+}

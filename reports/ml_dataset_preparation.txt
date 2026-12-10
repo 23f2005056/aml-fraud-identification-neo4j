@@ -1,0 +1,19 @@
+Preparing chronological ML dataset...
+Reading transactions from September 1–10.
+
+===== DATASET SUMMARY =====
+ total_transactions  unique_ids  positive_labels
+            5077237     5077237           4522.0
+
+===== CHRONOLOGICAL SPLITS =====
+data_split  transactions  positives  positive_rate_percentage
+    warmup       1114921      322.0                   0.02888
+     train       2616751     2705.0                   0.10337
+validation        482773      539.0                   0.11165
+      test        862792      956.0                   0.11080
+
+===== OUTPUT =====
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/ml_transactions.parquet
+File size: 357.82 MB
+
+ML DATASET PREPARATION COMPLETED.

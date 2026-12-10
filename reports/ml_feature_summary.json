@@ -1,0 +1,55 @@
+{
+  "input": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/ml_transactions.parquet",
+  "output": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/ml_features.parquet",
+  "total_transactions": 3962316,
+  "unique_transaction_ids": 3962316,
+  "positive_labels": 4200,
+  "first_timestamp": "2022-09-02 00:00:00",
+  "last_timestamp": "2022-09-10 23:59:00",
+  "splits": [
+    {
+      "data_split": "train",
+      "transactions": 2616751,
+      "positives": 2705.0,
+      "positive_rate_percentage": 0.10337
+    },
+    {
+      "data_split": "validation",
+      "transactions": 482773,
+      "positives": 539.0,
+      "positive_rate_percentage": 0.11165
+    },
+    {
+      "data_split": "test",
+      "transactions": 862792,
+      "positives": 956.0,
+      "positive_rate_percentage": 0.1108
+    }
+  ],
+  "graph_features": [
+    "sender_outgoing_count_24h",
+    "sender_incoming_count_24h",
+    "sender_outgoing_count_60m",
+    "sender_incoming_count_60m",
+    "sender_incoming_external_count_60m",
+    "sender_unique_receivers_prior",
+    "sender_unique_senders_prior",
+    "receiver_incoming_count_24h",
+    "receiver_outgoing_count_24h",
+    "receiver_incoming_count_60m",
+    "receiver_outgoing_count_60m",
+    "receiver_incoming_external_count_60m",
+    "receiver_unique_senders_prior",
+    "receiver_unique_receivers_prior",
+    "new_counterparty_flag",
+    "sender_recent_inflow_flag"
+  ],
+  "graph_feature_null_count": 0,
+  "checks": {
+    "unique_transaction_ids": true,
+    "warmup_excluded": true,
+    "no_null_graph_features": true,
+    "chronological_splits_present": true
+  },
+  "point_in_time_rule": "Historical activity windows end one second before the transaction timestamp. Same-timestamp transactions are excluded."
+}

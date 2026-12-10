@@ -1,0 +1,410 @@
+{
+  "project": "AML Sentinel",
+  "input_dataset": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/ml_features.parquet",
+  "training_sampling": {
+    "method": "All positive training transactions plus a deterministic sample of negative transactions.",
+    "negative_to_positive_ratio": 50,
+    "positive_examples": 2705,
+    "negative_examples": 135250,
+    "total_training_examples": 137955,
+    "random_seed": 42,
+    "scale_pos_weight": 1.0,
+    "validation_and_test_downsampled": false
+  },
+  "model_configuration": {
+    "algorithm": "XGBoost",
+    "n_estimators": 300,
+    "max_depth": 5,
+    "learning_rate": 0.05,
+    "tree_method": "hist",
+    "device": "cpu",
+    "n_jobs": 2,
+    "max_bin": 128
+  },
+  "threshold_selection": "Maximum F1 on the validation split. The same threshold is applied to the test split.",
+  "test_set_caveat": "Aggregate test-label feature diagnostics were examined before model training. Therefore, the test results should not be described as a completely blind holdout.",
+  "models": {
+    "tabular_only": {
+      "feature_count_before_encoding": 12,
+      "categorical_features": [
+        "payment_currency",
+        "receiving_currency",
+        "payment_format"
+      ],
+      "numeric_features": [
+        "log_amount_paid",
+        "log_amount_received",
+        "amount_paid_received_ratio",
+        "same_currency_flag",
+        "cross_bank_flag",
+        "is_self_transfer_flag",
+        "transaction_hour",
+        "transaction_day_of_week",
+        "is_weekend_flag"
+      ],
+      "selected_validation_threshold": 0.5072611570358276,
+      "validation": {
+        "transactions": 482773,
+        "positive_examples": 539,
+        "positive_rate_pct": 0.11164667452405169,
+        "pr_auc_average_precision": 0.06357114115529754,
+        "roc_auc": 0.9242302771078665,
+        "threshold": 0.5072611570358276,
+        "precision": 0.10582444626743231,
+        "recall": 0.23933209647495363,
+        "f1": 0.14675767918088736,
+        "alerts_generated": 1219,
+        "true_positives": 129,
+        "false_positives": 1090,
+        "top_k": {
+          "top_0.1_percent": {
+            "k": 483,
+            "true_positives_found": 65,
+            "precision_at_k": 0.13457556935817805,
+            "recall_at_k": 0.12059369202226346,
+            "lift_at_k": 120.53701548377678
+          },
+          "top_0.5_percent": {
+            "k": 2414,
+            "true_positives_found": 187,
+            "precision_at_k": 0.07746478873239436,
+            "recall_at_k": 0.3469387755102041,
+            "lift_at_k": 69.38387467663121
+          },
+          "top_1.0_percent": {
+            "k": 4828,
+            "true_positives_found": 236,
+            "precision_at_k": 0.04888152444076222,
+            "recall_at_k": 0.437847866419295,
+            "lift_at_k": 43.78233803124322
+          }
+        }
+      },
+      "test": {
+        "transactions": 862792,
+        "positive_examples": 956,
+        "positive_rate_pct": 0.11080306725143488,
+        "pr_auc_average_precision": 0.07779152505340611,
+        "roc_auc": 0.922561669257969,
+        "threshold": 0.5072611570358276,
+        "precision": 0.14222873900293256,
+        "recall": 0.20292887029288703,
+        "f1": 0.16724137931034483,
+        "alerts_generated": 1364,
+        "true_positives": 194,
+        "false_positives": 1170,
+        "top_k": {
+          "top_0.1_percent": {
+            "k": 863,
+            "true_positives_found": 126,
+            "precision_at_k": 0.14600231749710313,
+            "recall_at_k": 0.13179916317991633,
+            "lift_at_k": 131.76739698531443
+          },
+          "top_0.5_percent": {
+            "k": 4314,
+            "true_positives_found": 333,
+            "precision_at_k": 0.07719054242002782,
+            "recall_at_k": 0.348326359832636,
+            "lift_at_k": 69.66462602056552
+          },
+          "top_1.0_percent": {
+            "k": 8628,
+            "true_positives_found": 419,
+            "precision_at_k": 0.0485628187297172,
+            "recall_at_k": 0.4382845188284519,
+            "lift_at_k": 43.82804549942485
+          }
+        }
+      },
+      "top_20_features_by_gain": [
+        {
+          "feature": "categorical__payment_format_ACH",
+          "gain": 430.62701416015625
+        },
+        {
+          "feature": "numeric__same_currency_flag",
+          "gain": 103.36296844482422
+        },
+        {
+          "feature": "categorical__payment_format_Cheque",
+          "gain": 52.07280349731445
+        },
+        {
+          "feature": "categorical__payment_format_Credit Card",
+          "gain": 41.42041015625
+        },
+        {
+          "feature": "numeric__missingindicator_amount_paid_received_ratio",
+          "gain": 33.12795639038086
+        },
+        {
+          "feature": "categorical__receiving_currency_Saudi Riyal",
+          "gain": 32.5822639465332
+        },
+        {
+          "feature": "numeric__is_self_transfer_flag",
+          "gain": 29.550771713256836
+        },
+        {
+          "feature": "categorical__payment_format_Cash",
+          "gain": 28.546545028686523
+        },
+        {
+          "feature": "categorical__payment_currency_Saudi Riyal",
+          "gain": 18.751598358154297
+        },
+        {
+          "feature": "numeric__log_amount_paid",
+          "gain": 13.436574935913086
+        },
+        {
+          "feature": "numeric__log_amount_received",
+          "gain": 9.885891914367676
+        },
+        {
+          "feature": "numeric__is_weekend_flag",
+          "gain": 9.765159606933594
+        },
+        {
+          "feature": "categorical__payment_currency_US Dollar",
+          "gain": 8.806974411010742
+        },
+        {
+          "feature": "categorical__receiving_currency_Yen",
+          "gain": 7.938423156738281
+        },
+        {
+          "feature": "categorical__payment_currency_Euro",
+          "gain": 7.822853088378906
+        },
+        {
+          "feature": "categorical__payment_format_Wire",
+          "gain": 7.536916255950928
+        },
+        {
+          "feature": "categorical__receiving_currency_Euro",
+          "gain": 7.373386383056641
+        },
+        {
+          "feature": "categorical__receiving_currency_Rupee",
+          "gain": 7.328627586364746
+        },
+        {
+          "feature": "categorical__payment_currency_Ruble",
+          "gain": 6.807491779327393
+        },
+        {
+          "feature": "categorical__receiving_currency_Yuan",
+          "gain": 6.796111106872559
+        }
+      ],
+      "artifacts": {
+        "model": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/models/aml_tabular_xgb.json",
+        "preprocessor": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/models/aml_tabular_preprocessor.joblib",
+        "validation_predictions": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/predictions_tabular_validation.csv",
+        "test_predictions": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/predictions_tabular_test.csv"
+      },
+      "elapsed_seconds": 25.13
+    },
+    "tabular_plus_graph": {
+      "feature_count_before_encoding": 28,
+      "categorical_features": [
+        "payment_currency",
+        "receiving_currency",
+        "payment_format"
+      ],
+      "numeric_features": [
+        "log_amount_paid",
+        "log_amount_received",
+        "amount_paid_received_ratio",
+        "same_currency_flag",
+        "cross_bank_flag",
+        "is_self_transfer_flag",
+        "transaction_hour",
+        "transaction_day_of_week",
+        "is_weekend_flag",
+        "sender_outgoing_count_24h",
+        "sender_incoming_count_24h",
+        "sender_outgoing_count_60m",
+        "sender_incoming_count_60m",
+        "sender_incoming_external_count_60m",
+        "sender_unique_receivers_prior",
+        "sender_unique_senders_prior",
+        "receiver_incoming_count_24h",
+        "receiver_outgoing_count_24h",
+        "receiver_incoming_count_60m",
+        "receiver_outgoing_count_60m",
+        "receiver_incoming_external_count_60m",
+        "receiver_unique_senders_prior",
+        "receiver_unique_receivers_prior",
+        "new_counterparty_flag",
+        "sender_recent_inflow_flag"
+      ],
+      "selected_validation_threshold": 0.806424081325531,
+      "validation": {
+        "transactions": 482773,
+        "positive_examples": 539,
+        "positive_rate_pct": 0.11164667452405169,
+        "pr_auc_average_precision": 0.5136425437285035,
+        "roc_auc": 0.9856957025989962,
+        "threshold": 0.806424081325531,
+        "precision": 0.6336633663366337,
+        "recall": 0.4749536178107607,
+        "f1": 0.542948038176034,
+        "alerts_generated": 404,
+        "true_positives": 256,
+        "false_positives": 148,
+        "top_k": {
+          "top_0.1_percent": {
+            "k": 483,
+            "true_positives_found": 268,
+            "precision_at_k": 0.5548654244306418,
+            "recall_at_k": 0.4972170686456401,
+            "lift_at_k": 496.9833869177258
+          },
+          "top_0.5_percent": {
+            "k": 2414,
+            "true_positives_found": 376,
+            "precision_at_k": 0.15575807787903895,
+            "recall_at_k": 0.6975881261595547,
+            "lift_at_k": 139.5098228792157
+          },
+          "top_1.0_percent": {
+            "k": 4828,
+            "true_positives_found": 419,
+            "precision_at_k": 0.0867854183927092,
+            "recall_at_k": 0.7773654916512059,
+            "lift_at_k": 77.73220184360555
+          }
+        }
+      },
+      "test": {
+        "transactions": 862792,
+        "positive_examples": 956,
+        "positive_rate_pct": 0.11080306725143488,
+        "pr_auc_average_precision": 0.3943395130458297,
+        "roc_auc": 0.9828688513989041,
+        "threshold": 0.806424081325531,
+        "precision": 0.6697247706422018,
+        "recall": 0.3054393305439331,
+        "f1": 0.41954022988505746,
+        "alerts_generated": 436,
+        "true_positives": 292,
+        "false_positives": 144,
+        "top_k": {
+          "top_0.1_percent": {
+            "k": 863,
+            "true_positives_found": 378,
+            "precision_at_k": 0.4380069524913094,
+            "recall_at_k": 0.39539748953974896,
+            "lift_at_k": 395.30219095594333
+          },
+          "top_0.5_percent": {
+            "k": 4314,
+            "true_positives_found": 603,
+            "precision_at_k": 0.13977746870653684,
+            "recall_at_k": 0.6307531380753139,
+            "lift_at_k": 126.14945792913215
+          },
+          "top_1.0_percent": {
+            "k": 8628,
+            "true_positives_found": 700,
+            "precision_at_k": 0.08113120074177098,
+            "recall_at_k": 0.7322175732217573,
+            "lift_at_k": 73.2210783999938
+          }
+        }
+      },
+      "top_20_features_by_gain": [
+        {
+          "feature": "categorical__payment_format_ACH",
+          "gain": 475.4676513671875
+        },
+        {
+          "feature": "categorical__payment_format_Credit Card",
+          "gain": 221.69834899902344
+        },
+        {
+          "feature": "numeric__new_counterparty_flag",
+          "gain": 180.96072387695312
+        },
+        {
+          "feature": "numeric__receiver_incoming_external_count_60m",
+          "gain": 69.54425811767578
+        },
+        {
+          "feature": "categorical__receiving_currency_Saudi Riyal",
+          "gain": 59.608638763427734
+        },
+        {
+          "feature": "categorical__payment_currency_Saudi Riyal",
+          "gain": 54.60930252075195
+        },
+        {
+          "feature": "numeric__transaction_day_of_week",
+          "gain": 33.006874084472656
+        },
+        {
+          "feature": "numeric__sender_outgoing_count_60m",
+          "gain": 23.96286392211914
+        },
+        {
+          "feature": "numeric__receiver_incoming_count_60m",
+          "gain": 19.599597930908203
+        },
+        {
+          "feature": "numeric__is_self_transfer_flag",
+          "gain": 18.179725646972656
+        },
+        {
+          "feature": "numeric__same_currency_flag",
+          "gain": 17.473140716552734
+        },
+        {
+          "feature": "numeric__sender_unique_receivers_prior",
+          "gain": 16.066139221191406
+        },
+        {
+          "feature": "numeric__sender_outgoing_count_24h",
+          "gain": 15.493779182434082
+        },
+        {
+          "feature": "categorical__payment_currency_Shekel",
+          "gain": 12.755226135253906
+        },
+        {
+          "feature": "numeric__sender_unique_senders_prior",
+          "gain": 10.854527473449707
+        },
+        {
+          "feature": "numeric__log_amount_received",
+          "gain": 10.659278869628906
+        },
+        {
+          "feature": "numeric__receiver_unique_senders_prior",
+          "gain": 9.8117036819458
+        },
+        {
+          "feature": "categorical__payment_format_Cheque",
+          "gain": 7.910676956176758
+        },
+        {
+          "feature": "categorical__payment_currency_Euro",
+          "gain": 7.583448886871338
+        },
+        {
+          "feature": "numeric__sender_incoming_count_24h",
+          "gain": 7.360662937164307
+        }
+      ],
+      "artifacts": {
+        "model": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/models/aml_hybrid_xgb.json",
+        "preprocessor": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/models/aml_hybrid_preprocessor.joblib",
+        "validation_predictions": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/predictions_hybrid_validation.csv",
+        "test_predictions": "/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/predictions_hybrid_test.csv"
+      },
+      "elapsed_seconds": 26.72
+    }
+  }
+}

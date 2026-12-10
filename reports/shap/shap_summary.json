@@ -1,0 +1,101 @@
+{
+  "model": "Hybrid XGBoost",
+  "model_output_explained": "Raw margin / log-odds",
+  "background_method": "Tree-path-dependent",
+  "sample_source": "Validation split",
+  "sample_selection": "All positive validation transactions and an equal-sized deterministic sample of negative validation transactions.",
+  "sample_size": 1078,
+  "positive_examples": 539,
+  "negative_examples": 539,
+  "transformed_feature_count": 62,
+  "individual_example": {
+    "transaction_id": "TX-c588d2d832a050123e21e208e06fdb31-1",
+    "actual_label": 1,
+    "predicted_probability": 0.9971922039985657,
+    "base_value_raw_output": -3.9963338375091553,
+    "top_contributions": [
+      {
+        "feature": "categorical__payment_format_ACH",
+        "shap_value": 2.846717596054077,
+        "feature_value": 1.0
+      },
+      {
+        "feature": "numeric__new_counterparty_flag",
+        "shap_value": 2.104306697845459,
+        "feature_value": 1.0
+      },
+      {
+        "feature": "numeric__log_amount_received",
+        "shap_value": 0.5758731365203857,
+        "feature_value": 9.67340087890625
+      },
+      {
+        "feature": "numeric__sender_unique_senders_prior",
+        "shap_value": 0.5280135273933411,
+        "feature_value": 17.0
+      },
+      {
+        "feature": "numeric__receiver_incoming_external_count_60m",
+        "shap_value": 0.476126492023468,
+        "feature_value": 0.0
+      },
+      {
+        "feature": "numeric__transaction_day_of_week",
+        "shap_value": 0.42246168851852417,
+        "feature_value": 4.0
+      },
+      {
+        "feature": "numeric__sender_incoming_count_24h",
+        "shap_value": 0.38836389780044556,
+        "feature_value": 3.0
+      },
+      {
+        "feature": "numeric__log_amount_paid",
+        "shap_value": 0.3863455057144165,
+        "feature_value": 9.67340087890625
+      },
+      {
+        "feature": "numeric__receiver_unique_senders_prior",
+        "shap_value": 0.3860122859477997,
+        "feature_value": 3.0
+      },
+      {
+        "feature": "numeric__receiver_incoming_count_60m",
+        "shap_value": 0.3418905735015869,
+        "feature_value": 0.0
+      },
+      {
+        "feature": "numeric__sender_incoming_count_60m",
+        "shap_value": 0.32149946689605713,
+        "feature_value": 1.0
+      },
+      {
+        "feature": "numeric__sender_outgoing_count_60m",
+        "shap_value": -0.24869228899478912,
+        "feature_value": 2.0
+      },
+      {
+        "feature": "numeric__sender_unique_receivers_prior",
+        "shap_value": 0.24561040103435516,
+        "feature_value": 8.0
+      },
+      {
+        "feature": "numeric__transaction_hour",
+        "shap_value": 0.22421672940254211,
+        "feature_value": 11.0
+      },
+      {
+        "feature": "categorical__payment_format_Credit Card",
+        "shap_value": 0.20403923094272614,
+        "feature_value": 0.0
+      }
+    ]
+  },
+  "artifacts": [
+    "hybrid_shap_feature_importance.csv",
+    "hybrid_shap_bar.png",
+    "hybrid_shap_beeswarm.png",
+    "hybrid_shap_individual.png",
+    "individual_explanation.json"
+  ]
+}

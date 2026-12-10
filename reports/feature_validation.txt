@@ -1,0 +1,29 @@
+Loading datasets...
+
+===== 1. ROW VALIDATION =====
+Scoring transactions: 19808
+Unique transaction IDs: 19808
+
+===== 2. TARGET VALIDATION =====
+Positive labels: 27
+Label matching: PASSED
+
+===== 3. FEATURE VALIDATION =====
+All nine graph features are present.
+No missing or invalid feature values.
+Binary features validated.
+
+===== 4. SELF-TRANSFER VALIDATION =====
+Self-transfers: 460
+
+===== 5. FEATURE STATISTICS BY LABEL =====
+              sender_in_degree        sender_out_degree        receiver_in_degree        receiver_out_degree        sender_unique_receivers        receiver_unique_senders        new_counterparty_flag        sender_incoming_tx_count_60m        sender_recent_inflow_flag       
+                          mean median              mean median               mean median                mean median                    mean median                    mean median                  mean median                         mean median                      mean median
+is_laundering                                                                                                                                                                                                                                                                      
+0                        0.159    0.0            90.362    0.0              0.060    0.0               0.154    0.0                  45.138    0.0                   0.027    0.0                 0.976    1.0                        0.038    0.0                     0.021    0.0
+1                        0.111    0.0            57.852    0.0              0.296    0.0               0.111    0.0                  28.556    0.0                   0.148    0.0                 1.000    1.0                        0.000    0.0                     0.000    0.0
+
+===== 6. DATASET LEAKAGE CHECK =====
+Target label excluded from graph feature list.
+
+ALL GRAPH FEATURE VALIDATIONS PASSED.

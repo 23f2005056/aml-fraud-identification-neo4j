@@ -1,0 +1,4 @@
+-r requirements-core.txt
+streamlit>=1.39
+plotly>=5.24
+pyvis>=0.3.2

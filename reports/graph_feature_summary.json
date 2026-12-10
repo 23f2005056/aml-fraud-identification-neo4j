@@ -1,0 +1,20 @@
+{
+  "historical_transactions": 39638,
+  "scoring_transactions": 19808,
+  "positive_labels_evaluation_only": 27,
+  "unique_transaction_ids": 19808,
+  "new_counterparty_count": 19343,
+  "rapid_pass_through_count": 419,
+  "self_transfer_count": 460,
+  "graph_feature_columns": [
+    "sender_in_degree",
+    "sender_out_degree",
+    "receiver_in_degree",
+    "receiver_out_degree",
+    "sender_unique_receivers",
+    "receiver_unique_senders",
+    "new_counterparty_flag",
+    "sender_incoming_tx_count_60m",
+    "sender_recent_inflow_flag"
+  ]
+}

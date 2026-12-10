@@ -1,0 +1,61 @@
+=================================================================
+AML SENTINEL — DASHBOARD DATA PREPARATION
+=================================================================
+Model: aml_hybrid_xgb.json
+Reference validation threshold: 0.806424081325531
+
+[1/6] Connecting to DuckDB...
+Graph scoring rows: 19,808
+Unique graph transaction IDs: 19,808
+
+[2/6] Matching graph transactions to ML features...
+Matched transactions: 19,808
+Chronological split distribution: {'train': 19808}
+
+[3/6] Verifying model features...
+Model feature count: 28
+All model features available.
+
+[4/6] Loading saved hybrid model...
+Model and preprocessor loaded.
+No model retraining will be performed.
+
+[5/6] Transforming dashboard transactions...
+Input matrix: csr_matrix
+Matrix shape: (19808, 62)
+Note: transformed feature count differs from the simple numeric-plus-categorical column count.
+
+Scoring graph-backed transactions...
+Predictions generated: 19,808
+
+[6/6] Preparing dashboard alert dataset...
+
+===== DASHBOARD DATA SUMMARY =====
+Transactions: 19,808
+Unique transaction IDs: 19808
+Positive synthetic labels: 27
+Negative synthetic labels: 19781
+
+Risk-level distribution:
+risk_level
+Low       19694
+Medium       90
+High         24
+
+Model score summary:
+count    19808.000000
+mean         0.009522
+std          0.054232
+min          0.000021
+25%          0.000088
+50%          0.000179
+75%          0.000536
+max          0.992129
+
+Dashboard data saved:
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/data/processed/dashboard_alerts.parquet
+
+Report saved:
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/dashboard_data_summary.json
+
+DASHBOARD DATA PREPARATION COMPLETED SUCCESSFULLY.

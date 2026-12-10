@@ -1,0 +1,63 @@
+feature,mean_absolute_shap,mean_shap_positive_label,mean_shap_negative_label
+categorical__payment_format_ACH,1.8659699,1.9315895,-1.1819898
+numeric__new_counterparty_flag,1.2729491,1.0234746,-1.0957141
+numeric__sender_unique_receivers_prior,0.3787308,0.11586288,-0.34219462
+numeric__sender_outgoing_count_60m,0.3295759,0.05265928,-0.46578145
+numeric__sender_outgoing_count_24h,0.29168844,0.012585168,-0.32280877
+numeric__receiver_unique_senders_prior,0.26615322,0.15804175,-0.010463246
+numeric__sender_unique_senders_prior,0.2575647,0.13522913,-0.1237248
+numeric__receiver_incoming_external_count_60m,0.21546192,0.21998332,-0.013646079
+numeric__log_amount_received,0.20941417,0.13002643,-0.12076757
+numeric__log_amount_paid,0.17064932,0.088639654,-0.08815425
+numeric__transaction_day_of_week,0.15265833,0.27035737,-0.011061429
+categorical__payment_format_Credit Card,0.14396247,0.15049879,-0.09117643
+numeric__receiver_unique_receivers_prior,0.12530665,0.03337286,0.020600533
+numeric__transaction_hour,0.108735316,0.01748013,-0.018203303
+numeric__receiver_incoming_count_60m,0.10671363,0.09259206,0.010936153
+numeric__sender_incoming_count_24h,0.09884088,0.051042244,-0.019565545
+numeric__receiver_incoming_count_24h,0.0726132,0.0108751105,0.0032100598
+categorical__payment_currency_Saudi Riyal,0.04968626,0.026658162,-0.024888843
+numeric__receiver_outgoing_count_24h,0.04769533,0.006452094,-0.0008558961
+categorical__payment_currency_Euro,0.043851312,0.01900798,-0.0023334534
+categorical__receiving_currency_Euro,0.036189713,0.016542276,-0.0019728297
+categorical__receiving_currency_US Dollar,0.03119956,0.0034159084,-0.0006077009
+categorical__payment_format_Bitcoin,0.02012351,-0.00048225527,-0.004664502
+numeric__same_currency_flag,0.018980715,0.016337978,-0.006836389
+categorical__payment_format_Cheque,0.018165922,0.0040202495,-0.01900226
+categorical__receiving_currency_Saudi Riyal,0.018125521,0.009433571,-0.008259353
+categorical__payment_currency_US Dollar,0.01761323,0.00047668294,-0.0076048616
+categorical__payment_currency_Bitcoin,0.017054897,-0.0009796422,-0.007626378
+numeric__sender_incoming_count_60m,0.016205532,0.0060677044,0.005215929
+numeric__is_weekend_flag,0.0119345635,-0.013197491,-0.0106674945
+categorical__receiving_currency_Rupee,0.011396061,0.004813028,0.0006590045
+categorical__payment_format_Cash,0.009831328,0.003975944,-0.005207857
+numeric__cross_bank_flag,0.008344574,0.0003967623,-0.0030104627
+categorical__receiving_currency_Yen,0.008001252,0.0007138101,0.0005799562
+categorical__payment_currency_Yuan,0.007006388,0.0026655756,0.0005901277
+numeric__sender_incoming_external_count_60m,0.00699825,-0.0021812283,-0.0015230434
+categorical__receiving_currency_Shekel,0.0067441138,0.002703694,-0.0015650631
+categorical__receiving_currency_Ruble,0.0056485743,0.002355035,-8.457063e-05
+categorical__payment_currency_Shekel,0.0045494707,0.0033360068,-0.00049886585
+numeric__receiver_outgoing_count_60m,0.0040193205,-0.0005481636,-0.0007185453
+categorical__receiving_currency_Mexican Peso,0.0038744302,0.0016474259,0.00010081787
+categorical__payment_currency_Yen,0.0030573304,-0.0002526523,-0.00012042773
+numeric__is_self_transfer_flag,0.003021138,0.0027645174,-0.0007841691
+categorical__payment_currency_Mexican Peso,0.0029935574,0.00064064754,-9.97705e-05
+categorical__receiving_currency_Bitcoin,0.0023599959,-0.00015078858,-0.0006139401
+categorical__payment_currency_Brazil Real,0.002088211,-0.0005963974,-0.0008003686
+categorical__payment_currency_Rupee,0.0019596065,0.00055869564,-0.00012762344
+numeric__missingindicator_amount_paid_received_ratio,0.0019190321,0.0014245677,-0.00077843084
+categorical__payment_currency_Ruble,0.0012293922,0.00045518053,0.00014593963
+categorical__payment_currency_Swiss Franc,0.0010423932,-5.4186952e-05,0.00013079659
+categorical__receiving_currency_Swiss Franc,0.0010386924,-2.588844e-05,0.0002552363
+categorical__payment_currency_Australian Dollar,0.0009768093,-0.00011049113,-0.00011236542
+categorical__receiving_currency_Australian Dollar,0.0008253877,4.6888552e-05,-0.00016884373
+categorical__payment_currency_Canadian Dollar,0.0007916994,7.0080496e-06,2.6921267e-05
+categorical__receiving_currency_Yuan,0.00071905676,0.00013714137,-0.00024630188
+categorical__receiving_currency_UK Pound,0.00048298552,-0.00015811139,-3.2147702e-05
+categorical__payment_currency_UK Pound,0.000374117,0.00014103559,-1.3092291e-05
+categorical__receiving_currency_Brazil Real,0.00036080493,-0.000106199645,-0.00018182922
+categorical__receiving_currency_Canadian Dollar,0.00034123225,4.088681e-05,4.8471025e-05
+numeric__amount_paid_received_ratio,0.0,0.0,0.0
+numeric__sender_recent_inflow_flag,0.0,0.0,0.0
+categorical__payment_format_Wire,0.0,0.0,0.0

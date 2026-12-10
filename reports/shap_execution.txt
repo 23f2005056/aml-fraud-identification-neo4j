@@ -1,0 +1,69 @@
+===== AML SENTINEL SHAP EXPLAINABILITY =====
+
+[1/6] Loading validation examples...
+Positive examples: 539
+Negative examples: 539
+Total SHAP examples: 1078
+
+[2/6] Loading trained hybrid model...
+Model loaded: aml_hybrid_xgb.json
+Preprocessor loaded: aml_hybrid_preprocessor.joblib
+
+[3/6] Transforming validation examples...
+Transformed shape: (1078, 62)
+Transformed features: 62
+
+[4/6] Calculating native TreeSHAP values with sparse CSR...
+
+[4.1/6] Verifying prediction consistency...
+Maximum prediction difference: 0.0000000000
+Maximum margin/probability difference: 0.0000001192
+
+[4.2/6] Verifying SHAP additivity...
+Maximum SHAP additivity difference: 0.0000103884
+Allowed numerical tolerance: 0.0000200000
+SHAP ADDITIVITY CHECK PASSED.
+
+SHAP calculation completed.
+SHAP matrix shape: (1078, 62)
+
+[5/6] Preparing feature importance...
+
+===== TOP 20 SHAP FEATURES =====
+                                      feature  mean_absolute_shap  mean_shap_positive_label  mean_shap_negative_label
+              categorical__payment_format_ACH            1.865970                  1.931589                 -1.181990
+               numeric__new_counterparty_flag            1.272949                  1.023475                 -1.095714
+       numeric__sender_unique_receivers_prior            0.378731                  0.115863                 -0.342195
+           numeric__sender_outgoing_count_60m            0.329576                  0.052659                 -0.465781
+           numeric__sender_outgoing_count_24h            0.291688                  0.012585                 -0.322809
+       numeric__receiver_unique_senders_prior            0.266153                  0.158042                 -0.010463
+         numeric__sender_unique_senders_prior            0.257565                  0.135229                 -0.123725
+numeric__receiver_incoming_external_count_60m            0.215462                  0.219983                 -0.013646
+                 numeric__log_amount_received            0.209414                  0.130026                 -0.120768
+                     numeric__log_amount_paid            0.170649                  0.088640                 -0.088154
+             numeric__transaction_day_of_week            0.152658                  0.270357                 -0.011061
+      categorical__payment_format_Credit Card            0.143962                  0.150499                 -0.091176
+     numeric__receiver_unique_receivers_prior            0.125307                  0.033373                  0.020601
+                    numeric__transaction_hour            0.108735                  0.017480                 -0.018203
+         numeric__receiver_incoming_count_60m            0.106714                  0.092592                  0.010936
+           numeric__sender_incoming_count_24h            0.098841                  0.051042                 -0.019566
+         numeric__receiver_incoming_count_24h            0.072613                  0.010875                  0.003210
+    categorical__payment_currency_Saudi Riyal            0.049686                  0.026658                 -0.024889
+         numeric__receiver_outgoing_count_24h            0.047695                  0.006452                 -0.000856
+           categorical__payment_currency_Euro            0.043851                  0.019008                 -0.002333
+
+[6/6] Creating individual transaction explanation...
+
+===== SHAP OUTPUTS =====
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/shap/hybrid_shap_feature_importance.csv
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/shap/hybrid_shap_bar.png
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/shap/hybrid_shap_beeswarm.png
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/shap/hybrid_shap_individual.png
+/home/harsha/projects/aml-sentinel-starter/aml-sentinel-starter/reports/shap/individual_explanation.json
+
+===== INDIVIDUAL EXAMPLE =====
+Transaction: TX-c588d2d832a050123e21e208e06fdb31-1
+Actual label: 1
+Predicted probability: 0.997192
+
+SHAP EXPLAINABILITY COMPLETED.
