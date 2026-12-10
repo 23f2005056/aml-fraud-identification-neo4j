@@ -1,136 +1,79 @@
-# AML Sentinel — Starter Repository
+# AML Sentinel
+### Graph-Enhanced Anti-Money Laundering Transaction Monitoring
 
-Graph-enhanced AML alert triage prototype using IBM AML-Data, Neo4j, XGBoost, SHAP, LangGraph and Streamlit.
+AML Sentinel is a research prototype for prioritising potentially suspicious financial transactions using machine learning and transaction-network analysis.
 
-> This is a synthetic-data research prototype. A high score means “prioritise for review”; it does not establish that an account or person committed a crime.
+It combines:
+- **XGBoost** for transaction risk scoring.
+- **Neo4j** for modelling relationships between accounts and transactions.
+- **Graph-based behavioural features** to capture account activity and counterparty relationships.
+- **SHAP** for explaining model predictions.
+- **Streamlit** for an interactive investigation dashboard.
 
-## 1. Environment
+> **Important:** This project uses synthetic AML data. A high risk score indicates that a transaction may deserve further investigation. It does not establish that money laundering or any other crime has occurred.
 
-These commands assume Ubuntu in WSL2 with Docker Desktop integration enabled.
+---
 
-```bash
-python3 --version
-# Python 3.11 or 3.12 is recommended for a smoother dependency experience.
+## 1. Problem Statement
 
-mkdir -p ~/projects
-cd ~/projects
-unzip ~/Downloads/aml-sentinel-starter.zip
-cd aml-sentinel-starter
+Traditional transaction monitoring systems often rely on predefined rules, such as transaction amount thresholds or unusually frequent transfers.
 
-python3 -m venv .venv
-source .venv/bin/activate
-python -m pip install --upgrade pip
-pip install -r requirements-core.txt
+These rules can miss suspicious patterns involving relationships between accounts.
+
+For example:
+- An account suddenly transfers money to many previously unseen accounts.
+- An account receives money from several different accounts within a short period.
+- A transaction occurs as part of an unusual pattern of incoming and outgoing transfers.
+
+AML Sentinel explores whether combining transaction-level information with graph-derived behavioural features can improve the prioritisation of suspicious transactions.
+
+---
+
+## 2. System Architecture
+
+```mermaid
+flowchart TD
+    A[IBM Synthetic AML Dataset] --> B[Data Profiling and EDA]
+    B --> C[Chronological Dataset Preparation]
+    C --> D[Point-in-Time Feature Engineering]
+    C --> E[Neo4j Transaction Graph]
+    E --> F[Graph Behavioural Features]
+    D --> G[Tabular Model]
+    F --> H[Hybrid Model]
+    D --> H
+    G --> I[Model Evaluation]
+    H --> I
+    H --> J[SHAP Explainability]
+    H --> K[Streamlit Dashboard]
+    E --> K
+    J --> K
 ```
 
-If `python3-venv` is missing on Ubuntu:
+---
 
-```bash
-sudo apt update && sudo apt install -y python3-venv python3-pip unzip
-```
+## 3. Dataset
 
-## 2. Download IBM AML-Data
+The project uses the **IBM AML transaction dataset (HI-Small)**, a synthetic dataset designed for anti-money laundering research.
 
-Use either the official IBM data page or the Kaggle mirror documented by IBM:
+| Metric | Value |
+|---|---:|
+| Total transactions | 5,078,345 |
+| Unique sender accounts | 496,999 |
+| Unique receiver accounts | 420,640 |
+| Labelled laundering transactions | 5,177 |
+| Data period | 1–18 September 2022 |
 
-- https://github.com/IBM/AML-Data
-- https://www.kaggle.com/datasets/ealtman2019/ibm-transactions-for-anti-money-laundering-aml
+### Data preparation
 
-For Kaggle CLI:
+The main machine-learning experiment uses transactions from 1–10 September 2022.
 
-1. Create an API token in your Kaggle account settings.
-2. Put `kaggle.json` in `~/.kaggle/` and run `chmod 600 ~/.kaggle/kaggle.json`.
-3. Install and download:
+A chronological split was used to preserve the time order of transactions:
 
-```bash
-pip install kaggle
-mkdir -p data/raw
-kaggle datasets download \
-  -d ealtman2019/ibm-transactions-for-anti-money-laundering-aml \
-  -p data/raw --unzip
-```
+| Dataset | Period | Transactions | Positive labels |
+|---|---|---:|---:|
+| Warm-up | Sep 1 | 1,114,921 | 322 |
+| Training | Sep 2–7 | 2,616,751 | 2,705 |
+| Validation | Sep 8 | 482,773 | 539 |
+| Testing | Sep 9–10 | 862,792 | 956 |
 
-Find the HI-Small transaction CSV (often `HI-Small_Trans.csv`) and keep the original file unchanged under `data/raw/`.
-
-**Licence note:** IBM's repository code and the dataset have different licences. Follow the data licence stated by IBM for AML-Data; do not assume the CSV itself is Apache-2.0 merely because the repository is.
-
-## 3. Profile the file before cleaning
-
-Do not assume exact row counts, duplicate-column suffixes, or class prevalence. Run:
-
-```bash
-python scripts/profile_dataset.py data/raw/HI-Small_Trans.csv
-```
-
-The script reports the raw header, DuckDB-parsed schema, row count, laundering-label distribution and a small sample. It writes `reports/data_profile.json`.
-
-If your downloaded file has a different name:
-
-```bash
-find data/raw -type f
-python scripts/profile_dataset.py "data/raw/YOUR_FILENAME.csv"
-```
-
-## 4. Start Neo4j after dataset profiling
-
-Copy the example environment file:
-
-```bash
-cp .env.example .env
-```
-
-Edit `.env` and set a strong local password. Then start Neo4j:
-
-```bash
-docker compose up -d
-```
-
-Open:
-
-- Browser: http://localhost:7474
-- Bolt: `bolt://localhost:7687`
-- Username: `neo4j`
-
-Check the container:
-
-```bash
-docker compose ps
-docker compose logs --tail=50 neo4j
-```
-
-Do not commit `.env` or real credentials.
-
-## 5. Install project dependencies in stages
-
-Install these only when the corresponding milestone begins:
-
-```bash
-# ML and explainability
-pip install -r requirements-ml.txt
-
-# Neo4j Python driver
-pip install -r requirements-graph.txt
-
-# Streamlit UI and graph visualisation
-pip install -r requirements-app.txt
-
-# Agent workflow and LLM integration
-pip install -r requirements-agent.txt
-```
-
-## 6. Project design rules
-
-1. Keep account identifiers as strings; do not convert them to integers.
-2. Account identity is `bank_id + "::" + account_reference`.
-3. Assign a stable transaction ID using source-file identity and source row number.
-4. Model the graph as `(:Account)-[:SENT]->(:Transaction)-[:RECEIVED_BY]->(:Account)`.
-5. Keep the laundering label out of Neo4j inference properties and all model features. Retain it separately for offline evaluation.
-6. Generate graph and behavioural features point-in-time: a transaction at time `t` may only use transactions strictly earlier than `t`.
-7. Use chronological train/validation/test splits. Compare tabular-only and graph-enhanced models on the exact same rows and split.
-8. Report Average Precision / PR-AUC, Precision@K and Recall@K; do not rely on accuracy alone.
-9. SHAP explains model contributions, not criminal intent or real-world causation.
-10. The LLM may summarise a supplied evidence bundle but must not invent facts, change the risk score, or make a compliance decision.
-
-## Current milestone
-
-**Milestone 1:** Create the local environment, download the data, profile the exact file, and record the observed schema and label balance. Do not start model training until this profile is reviewed.
+The chronological split simulates a practical setting where a model is trained on past transactions and evaluated on later transactions.
